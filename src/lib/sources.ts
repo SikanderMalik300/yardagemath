@@ -484,6 +484,34 @@ export const SOURCES = {
     url: "https://www.homedepot.com/p/Scotts-20-lb-Turf-Builder-Tall-Fescue-Grass-Seed-Mix-18232/100665139",
     checked: "2026-10-24",
   },
+  crsiBarSizes: {
+    id: "crsiBarSizes",
+    title: "Reinforcing Steel (ASTM A615 bar sizes and weights). Nominal diameter 0.375 in (#3), 0.500 in (#4) and 0.625 in (#5); weight 0.376, 0.668 and 1.043 lb per ft",
+    publisher: "Concrete Reinforcing Steel Institute (CRSI)",
+    url: "https://www.crsi.org/reinforcing-basics/reinforcing-steel/",
+    checked: "2026-11-02",
+  },
+  crsiLapSplice: {
+    id: "crsiLapSplice",
+    title: "Lap Splices. Lap length follows ACI 318 and varies with concrete strength, bar grade, size and spacing; a common field rule of thumb is about 40 bar diameters (about 15 in for #3, 20 in for #4, 25 in for #5)",
+    publisher: "Concrete Reinforcing Steel Institute (CRSI)",
+    url: "https://www.crsi.org/reinforcing-basics/reinforcing-steel/splicing-bars/lap-splices/",
+    checked: "2026-11-02",
+  },
+  crsiCover: {
+    id: "crsiCover",
+    title: "Reinforced Concrete Terminology: concrete cover is the distance from the concrete face to the steel. ACI 318 requires 3 in of cover for concrete cast against and permanently exposed to earth",
+    publisher: "Concrete Reinforcing Steel Institute (CRSI)",
+    url: "https://www.crsi.org/reinforcing-basics/reinforced-concrete-terminology/",
+    checked: "2026-11-02",
+  },
+  homeDepotRebar: {
+    id: "homeDepotRebar",
+    title: "1/2 in x 20 ft #4 rebar. About $12.75 for a 20 ft #4 (Grade 60) bar (2026)",
+    publisher: "The Home Depot",
+    url: "https://www.homedepot.com/p/1-2-in-x-20-ft-4-Rebar-609579/206188503",
+    checked: "2026-11-02",
+  },
 } as const;
 
 export type SourceKey = keyof typeof SOURCES;
@@ -520,6 +548,7 @@ export const CALCULATOR_SOURCES: Record<string, SourceKey[]> = {
   "acres-per-hour-calculator": ["asabeD497", "isuFieldCapacity"],
   "gutter-slope-calculator": ["pnnlGutters", "englertGutters"],
   "rip-rap-calculator": ["fhwaHec11", "nchrp568"],
+  "rebar-calculator": ["crsiBarSizes", "crsiCover", "crsiLapSplice", "homeDepotRebar"],
 };
 
 export function sourcesForTool(slug: string): Source[] {

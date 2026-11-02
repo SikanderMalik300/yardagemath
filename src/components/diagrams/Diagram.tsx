@@ -772,6 +772,51 @@ function GrassSeedDiagram({ title }: { title: string }) {
   );
 }
 
+function RebarDiagram({ title }: { title: string }) {
+  const steel = "#9a5b3a";
+  const slab = "#eef1f0";
+  const x0 = 20, y0 = 42, w = 148, h = 108;
+  const vx = [x0 + 26, x0 + 56, x0 + 86, x0 + 116];
+  const hy = [y0 + 22, y0 + 48, y0 + 74, y0 + 100];
+  return (
+    <Frame title={title}>
+      {/* Left: slab top view with a rebar grid */}
+      <rect x={x0} y={y0} width={w} height={h} fill={slab} stroke={LINE} strokeWidth="1.3" />
+      {vx.map((x, i) => (
+        <line key={`v${i}`} x1={x} y1={y0 + 8} x2={x} y2={y0 + h - 8} stroke={steel} strokeWidth="1.7" />
+      ))}
+      {hy.map((y, i) => (
+        <line key={`hb${i}`} x1={x0 + 8} y1={y} x2={x0 + w - 8} y2={y} stroke={steel} strokeWidth="1.7" />
+      ))}
+      {/* spacing dimension between the first two vertical bars */}
+      <line x1={vx[0]} y1={y0 - 6} x2={vx[1]} y2={y0 - 6} stroke={BRAND} strokeWidth="1" />
+      <line x1={vx[0]} y1={y0 - 9} x2={vx[0]} y2={y0 - 3} stroke={BRAND} strokeWidth="1" />
+      <line x1={vx[1]} y1={y0 - 9} x2={vx[1]} y2={y0 - 3} stroke={BRAND} strokeWidth="1" />
+      <text x={(vx[0] + vx[1]) / 2} y={y0 - 11} textAnchor="middle" fill={BRAND} fontSize="8" fontWeight="600">spacing</text>
+      {/* edge cover from the left edge to the first bar */}
+      <line x1={x0} y1={y0 + h - 16} x2={vx[0]} y2={y0 + h - 16} stroke={BRAND} strokeWidth="1" />
+      <text x={(x0 + vx[0]) / 2} y={y0 + h - 19} textAnchor="middle" fill={BRAND} fontSize="7">cover</text>
+      {/* lap splice: two overlapping bars on the bottom course */}
+      <line x1={x0 + 40} y1={y0 + h - 3} x2={x0 + 92} y2={y0 + h - 3} stroke={steel} strokeWidth="2.4" />
+      <line x1={x0 + 66} y1={y0 + h - 6.5} x2={x0 + 118} y2={y0 + h - 6.5} stroke={steel} strokeWidth="2.4" />
+      <text x={x0 + 79} y={y0 + h + 9} textAnchor="middle" fill={LINE} fontSize="7.5">lap splice</text>
+      <text x={x0 + w / 2} y={y0 - 24} textAnchor="middle" fill={LINE} fontSize="9">slab (top view)</text>
+
+      {/* Right: section showing the bar on a chair at mid-depth */}
+      <rect x="206" y="78" width="96" height="40" fill={slab} stroke={LINE} strokeWidth="1.3" />
+      <line x1="206" y1="118" x2="302" y2="118" stroke={LINE} strokeWidth="1.6" />
+      {/* chair legs holding the bar at mid-depth */}
+      <polyline points="244,117 250,99 256,117" fill="none" stroke={LINE} strokeWidth="1.1" />
+      <polyline points="262,117 268,99 274,117" fill="none" stroke={LINE} strokeWidth="1.1" />
+      <line x1="238" y1="98" x2="282" y2="98" stroke={steel} strokeWidth="2.2" />
+      <circle cx="259" cy="98" r="3.1" fill={steel} />
+      <line x1="300" y1="78" x2="300" y2="118" stroke={BRAND} strokeWidth="1" />
+      <text x="254" y="72" textAnchor="middle" fill={LINE} fontSize="8.5">section</text>
+      <text x="259" y="132" textAnchor="middle" fill={LINE} fontSize="7.5">bar on a chair, mid-depth</text>
+    </Frame>
+  );
+}
+
 /** Pick a diagram appropriate to the tool. */
 export function Diagram({
   slug,
@@ -807,6 +852,8 @@ export function Diagram({
     node = <SodDiagram title={alt} />;
   } else if (slug === "grass-seed-calculator") {
     node = <GrassSeedDiagram title={alt} />;
+  } else if (slug === "rebar-calculator") {
+    node = <RebarDiagram title={alt} />;
   } else if (slug === "yards-of-concrete-calculator") {
     node = <ConcreteShapes title={alt} />;
   } else if (slug === "concrete-block-weight") {

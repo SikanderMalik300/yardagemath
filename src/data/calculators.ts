@@ -96,6 +96,7 @@ export const categories: Record<CategorySlug, Category> = {
       "Planning a slab, footing or block wall? These calculators turn your measurements into the quantities a supplier actually sells, cubic yards of ready-mix, numbers of CMU blocks, bags of mortar, cap blocks, core-fill grout and total material cost. They are built for US homeowners and contractors working in feet and inches, with 2026 price estimates you can edit to match a local quote. Concrete and masonry are unforgiving if you under-order: a slab poured short leaves a cold joint, and running out of block mid-course stops the job. So each tool adds a sensible waste allowance and rounds bags and blocks up. Every result comes with a “Show the math” panel, so you can follow the formula with your own numbers instead of trusting a black box, plus a reference table of common sizes for quick planning. Start with the Concrete Block Calculator for a fast block count, the Concrete Slab Cost Calculator for a pour, or the Block Wall Calculator when you need the full material and cost breakdown including grout and rebar. Always confirm structural work, footings and permits with your local building department.",
     whichTool: [
       { project: "Pouring a patio, shed base or driveway slab", slug: "concrete-slab-cost-calculator" },
+      { project: "Rebar grid for a slab", slug: "rebar-calculator" },
       { project: "How many yards of concrete for a pour", slug: "yards-of-concrete-calculator" },
       { project: "Counting blocks for a wall", slug: "concrete-block-calculator" },
       { project: "Bricks and mortar for a brick wall or veneer", slug: "brick-calculator" },
@@ -640,6 +641,7 @@ export const calculators: Calculator[] = [
     ],
     sources: ["2026 installed cost guide (HomeGuide)", "Rebar and mesh prices (HomeGuide)", "Quikrete/Sakrete bag yields"],
     related: [
+      "rebar-calculator",
       "asphalt-calculator",
       "yards-of-concrete-calculator",
       "paver-calculator",
@@ -650,7 +652,7 @@ export const calculators: Calculator[] = [
       "square-yard-calculator",
     ],
     datePublished: "2026-10-07",
-    lastUpdated: "2026-10-22",
+    lastUpdated: "2026-11-02",
     imageAlt: "Concrete slab cost diagram: slab thickness, gravel base and rebar, plus the length and width the calculator uses.",
   },
 
@@ -1372,6 +1374,7 @@ export const calculators: Calculator[] = [
       "Retaining walls over about 3–4 feet usually need an engineer and a permit. Always check local codes.",
     related: [
       "retaining-wall-calculator",
+      "rebar-calculator",
       "concrete-block-calculator",
       "brick-calculator",
       "cinder-block-fill-calculator",
@@ -1383,7 +1386,7 @@ export const calculators: Calculator[] = [
       "fence-post-concrete-calculator",
     ],
     datePublished: "2026-10-07",
-    lastUpdated: "2026-10-22",
+    lastUpdated: "2026-11-02",
     imageAlt: "Block wall calculator diagram showing courses, cap blocks and rebar",
   },
 
@@ -1843,6 +1846,7 @@ export const calculators: Calculator[] = [
     sources: ["Quikrete 80-lb concrete mix yield", "2026 ready-mix cost guide"],
     fromSikander: "I checked this page against Quikrete's own concrete calculator. For a 12 × 12 slab, both say 80 bags of 80-lb mix at 4 inches and 120 at 6 inches. Quikrete's numbers leave out waste, so this page adds 10% on top by default.",
     related: [
+      "rebar-calculator",
       "asphalt-calculator",
       "concrete-footing-calculator",
       "concrete-slab-cost-calculator",
@@ -1852,7 +1856,7 @@ export const calculators: Calculator[] = [
       "fence-post-concrete-calculator",
     ],
     datePublished: "2026-10-09",
-    lastUpdated: "2026-10-22",
+    lastUpdated: "2026-11-02",
     imageAlt: "Yards of concrete diagram: slab, strip footing and round column with the dimensions the calculator uses.",
   },
 
@@ -2202,6 +2206,7 @@ export const calculators: Calculator[] = [
     warning:
       "Footings are commonly about twice the wall width, at least 12 in wide and 6 in thick for light structures, and below the frost line. Always follow your local code.",
     related: [
+      "rebar-calculator",
       "yards-of-concrete-calculator",
       "block-wall-calculator",
       "concrete-slab-cost-calculator",
@@ -2209,7 +2214,7 @@ export const calculators: Calculator[] = [
       "fence-post-concrete-calculator",
     ],
     datePublished: "2026-10-12",
-    lastUpdated: "2026-10-22",
+    lastUpdated: "2026-11-02",
     imageAlt: "Concrete footing diagram: strip, pad and round pier footings with the dimensions the calculator uses.",
   },
 
@@ -3643,6 +3648,7 @@ export const calculators: Calculator[] = [
       "80, 60 and 40 lb bag yields (QUIKRETE)",
     ],
     related: [
+      "rebar-calculator",
       "concrete-footing-calculator",
       "yards-of-concrete-calculator",
       "cubic-yard-calculator",
@@ -3650,7 +3656,7 @@ export const calculators: Calculator[] = [
       "block-wall-calculator",
     ],
     datePublished: "2026-10-22",
-    lastUpdated: "2026-10-23",
+    lastUpdated: "2026-11-02",
     imageAlt: "Fence post concrete diagram: post set in concrete over a gravel base, with the hole diameter and depths the calculator uses.",
   },
   /* ---------------------------------------------------------------- 29 */
@@ -3892,6 +3898,125 @@ export const calculators: Calculator[] = [
     datePublished: "2026-10-24",
     lastUpdated: "2026-10-26",
     imageAlt: "Grass seed diagram: lawn area with a cut-out, a crosshatch spreading pattern, and seeding rate by grass type.",
+  },
+
+  /* ---------------------------------------------------------------- 31 (batch 4, day 5) */
+  {
+    slug: "rebar-calculator",
+    category: "concrete",
+    title: "Rebar Calculator – Sticks, Feet & Weight for a Slab",
+    metaDescription:
+      "Work out how much rebar you need for a concrete slab. Enter size, bar spacing and bar size to get bars, 20 ft sticks, linear feet, weight and cost.",
+    h1: "Rebar Calculator",
+    primaryKeyword: "rebar calculator",
+    secondaryKeywords: [
+      "rebar calculator for slab",
+      "how much rebar do i need",
+      "rebar spacing for concrete slab",
+      "rebar weight per foot",
+      "how many sticks of rebar do i need",
+    ],
+    cardDescription: "How much rebar for a concrete slab: bars, 20 ft sticks, linear feet, weight and cost.",
+    shortAnswer:
+      "A 20 by 20 foot slab with #4 rebar at 18 inches each way takes about 28 sticks of 20 foot rebar: 546 linear feet weighing about 365 pounds. Enter your slab size, bar size and spacing below to get sticks, feet, weight and cost.",
+    howTo: [
+      "Enter the slab length and width. Split L-shaped slabs into rectangles.",
+      "Pick the bar size and spacing. Many driveways and patios use #4 bars at 12 to 18 inches each way.",
+      "Keep about 3 inches of cover from the edges so the steel stays inside the concrete.",
+      "Read the sticks to buy, then add tie wire and chairs.",
+    ],
+    formula: {
+      plain: [
+        "bars = floor((span across in - 2 x cover) ÷ spacing) + 1",
+        "run = (run length in - 2 x cover) ÷ 12   (feet)",
+        "sticks per run = 1 if the run fits a stick, else ceil((run - lap) ÷ (stick - lap))",
+        "total both ways; weight = total feet x lb per ft",
+      ],
+      example: [
+        "20 by 20 ft slab, #4 at 18 in, 3 in cover, 20 ft sticks:",
+        "bars = floor((240 - 6) ÷ 18) + 1 = 14 each way, runs of 19.5 ft",
+        "28 sticks, 546 linear ft, 546 x 0.668 = 364.7 lb",
+      ],
+      example2: [
+        "30 by 24 ft slab, #4 at 16 in (long runs need two 20 ft sticks):",
+        "18 bars x 29.5 ft one way, 23 bars x 23.5 ft the other",
+        "82 sticks, 1,139.83 ft, 761.4 lb",
+      ],
+    },
+    notCovered:
+      "It estimates a simple rebar grid for a flat slab. It doesn't design reinforcement for structural slabs, footings, walls or heavy loads, and it doesn't count chairs, tie wire, dowels or wire mesh. Follow your plans or local code where they apply.",
+    tables: [
+      {
+        title: "Rebar for a slab: linear feet / sticks (#4, 3 in cover, 20 ft sticks)",
+        intro: "Linear feet of #4 bar and 20 ft sticks for a square slab at 3 in cover, counting both directions.",
+        columns: [
+          { label: "Slab" },
+          { label: "12 in", num: true },
+          { label: "16 in", num: true },
+          { label: "18 in", num: true },
+          { label: "24 in", num: true },
+        ],
+        rows: [
+          ["10 × 10 ft", "190 / 10", "152 / 8", "133 / 8", "95 / 6"],
+          ["12 × 12 ft", "276 / 24", "207 / 18", "184 / 16", "138 / 12"],
+          ["20 × 20 ft", "780 / 40", "585 / 30", "546 / 28", "390 / 20"],
+          ["24 × 24 ft", "1,208 / 96", "906 / 72", "805 / 64", "604 / 48"],
+        ],
+        footnote: "Each cell is linear feet / 20 ft sticks for #4 bars at 3 in cover, both ways. The 24 by 24 ft slab at 18 in is 805.33 ft, shown as 805.",
+      },
+    ],
+    tips: [
+      "Set the rebar on chairs or concrete blocks so it sits in the middle of the slab, not on the ground.",
+      "Tie the bars where they cross with tie wire so the grid doesn't shift during the pour.",
+      "Overlap bars by about 40 bar diameters where one stick isn't long enough, and tie the overlap.",
+      "Buy 20 foot sticks for big slabs. They mean fewer laps, and the offcuts can fill shorter runs.",
+    ],
+    faqs: [
+      {
+        q: "How much rebar do I need for a slab?",
+        a: "Work out how many bars fit each way at your spacing, multiply by the bar length, then add laps where a bar is longer than one stick. A 20 by 20 foot slab with #4 bars at 18 inches needs about 546 feet, or 28 sticks of 20 feet.",
+      },
+      {
+        q: "What spacing should rebar be in a concrete slab?",
+        a: "Residential slabs, driveways and patios commonly use bars at about 12 to 18 inches on center each way. Follow your plans or local code if they give a spacing.",
+      },
+      {
+        q: "How much does rebar weigh per foot?",
+        a: "About 0.376 pounds per foot for #3, 0.668 for #4 and 1.043 for #5.",
+      },
+      {
+        q: "How far should rebar be from the edge of a slab?",
+        a: "About 3 inches of concrete cover from the edges, and the bars should sit in the middle of the slab's thickness on chairs.",
+      },
+      {
+        q: "How much should rebar overlap?",
+        a: "A common rule is 40 bar diameters: about 15 inches for #3, 20 inches for #4 and 25 inches for #5.",
+      },
+      {
+        q: "How many sticks of rebar do I need for a 10x10 slab?",
+        a: "About 10 sticks of 20 foot #4 rebar at 12 inches each way, because each stick yields two 9.5 foot bars.",
+      },
+      {
+        q: "Rebar or wire mesh for a slab?",
+        a: "Rebar gives stronger reinforcement and holds its position better. Welded wire mesh is cheaper and quicker for thin patios and walkways. Both need to sit in the middle of the slab to help.",
+      },
+    ],
+    sources: [
+      "Bar sizes and weights (CRSI / ASTM A615)",
+      "Concrete cover, 3 in against earth (ACI 318 via CRSI)",
+      "Lap length, about 40 bar diameters (ACI 318 via CRSI)",
+      "2026 price for a 20 ft #4 bar (The Home Depot)",
+    ],
+    related: [
+      "concrete-slab-cost-calculator",
+      "yards-of-concrete-calculator",
+      "concrete-footing-calculator",
+      "block-wall-calculator",
+      "fence-post-concrete-calculator",
+    ],
+    datePublished: "2026-11-02",
+    lastUpdated: "2026-11-02",
+    imageAlt: "Rebar calculator diagram: rebar grid with spacing, edge cover and a lap splice, and the bar raised on a chair.",
   },
 ];
 

@@ -68,6 +68,7 @@ export const TOOL_PHOTOS: Record<string, Photo> = {
   "concrete-block-calculator": p("8180037", "Ian Panelo", "A pile of grey concrete blocks outdoors", ["concrete-block-calculator"]),
   "brick-calculator": p("8065994", "Sahaban Nayak", "A neat stack of red clay bricks in daylight", ["brick-calculator"]),
   "concrete-slab-cost-calculator": p("13041122", "Perqued", "A poured concrete patio in front of a modern house", ["concrete-slab-cost-calculator"], 0.5, 0.68),
+  "rebar-calculator": p("15109999", "iwashere", "A tied rebar grid laid out on a foundation before a concrete pour", ["rebar-calculator"], 0.5, 0.5),
   "topsoil-calculator": p("11573789", "Alfo Medeiros", "A shovel in a pile of dark topsoil", ["topsoil-calculator"]),
   "pea-gravel-calculator": p("26925731", "Dr Photographer 152", "A shovel in a pile of pea gravel", ["pea-gravel-calculator"]),
   "block-wall-calculator": p("15576553", "Ulrick T", "Concrete block walls under construction", ["block-wall-calculator"]),

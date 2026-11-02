@@ -11,6 +11,9 @@ export const SEARCH_KEYWORDS: Record<string, string[]> = {
   "concrete-slab-cost-calculator": ["slab", "patio", "driveway", "pad", "concrete cost", "sidewalk"],
   "yards-of-concrete-calculator": ["concrete", "ready mix", "truck", "driveway", "patio", "footing", "column", "sonotube"],
   "block-wall-calculator": ["retaining wall", "garden wall", "cmu wall", "grout", "rebar"],
+  // "rebar" resolves here first (name starts with it) and is pinned via QUERY_PRIORITY
+  // ahead of the block-wall page, which only lists rebar as a keyword.
+  "rebar-calculator": ["rebar", "reinforcing bar", "steel bar", "rebar grid", "rebar spacing", "slab reinforcement", "#4 rebar"],
   "concrete-block-weight": ["weight", "heavy", "pallet", "truck", "load"],
   "cmu-block-sizes": ["size", "dimensions", "8x8x16", "nominal", "actual", "course"],
   // "brick" resolves here first (name starts with it); "mortar" resolves here
@@ -88,6 +91,8 @@ const QUERY_PRIORITY: Record<string, string> = {
   "fence post": "fence-post-concrete-calculator",
   "post hole": "fence-post-concrete-calculator",
   fence: "fence-post-concrete-calculator",
+  // rebar queries land on the Rebar Calculator first, ahead of the block-wall page.
+  rebar: "rebar-calculator",
   // new-lawn queries land on the Sod Calculator first.
   sod: "sod-calculator",
   turf: "sod-calculator",

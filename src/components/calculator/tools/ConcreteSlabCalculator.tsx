@@ -216,6 +216,11 @@ export function ConcreteSlabCalculator() {
             <Link href="/asphalt-calculator/" prefetch={false}>Use the Asphalt Calculator</Link>{" "}
             for tons and driveway cost.
           </p>
+          <p style={{ fontSize: "0.875rem", marginTop: "0.5rem" }}>
+            Reinforcing the slab?{" "}
+            <Link href="/rebar-calculator/" prefetch={false}>Use the Rebar Calculator</Link>{" "}
+            for bars, sticks and weight.
+          </p>
 
           <ShowMath>
             <MathLine>area = {fmtNumber(result.areaSqFt, 1)} sq ft</MathLine>

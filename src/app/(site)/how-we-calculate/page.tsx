@@ -101,7 +101,7 @@ export default function HowWeCalculatePage() {
       title="How We Calculate"
       intro="Every number our calculators show comes from the sources below. Values are checked against the sources listed. Materials vary, so every value is editable in the calculator. Confirm final quantities with your supplier."
       updated="2026-10-22"
-      jsonLd={utilityWebPageJsonLd({ path: "/how-we-calculate/", name: "How We Calculate", datePublished: "2026-10-07", dateModified: "2026-10-26", withAuthor: true })}
+      jsonLd={utilityWebPageJsonLd({ path: "/how-we-calculate/", name: "How We Calculate", datePublished: "2026-10-07", dateModified: "2026-11-02", withAuthor: true })}
     >
       <h2>Core formulas</h2>
       <p>All volume tools share the same geometry, done in feet and converted at the end:</p>
@@ -179,6 +179,18 @@ export default function HowWeCalculatePage() {
         below the frost line) follow IRC R403.1 and your local code.
       </p>
       <Cite keys={["ircR403", "quikreteConcrete"]} />
+
+      <h2>Rebar for a slab</h2>
+      <p>
+        For a flat-slab grid we count bars each way: bars = floor((span in - 2 × cover) ÷ spacing) + 1,
+        and each run = (run length in - 2 × cover) ÷ 12 feet. Runs that fit one stick are nested
+        (bars per stick = floor(stick ÷ run)); longer runs are spliced, with sticks per run =
+        ceil((run - lap) ÷ (stick - lap)) and the laps added back into the length. Weight = total feet ×
+        the bar&apos;s weight per foot, using ASTM A615 values (0.376 lb for #3, 0.668 for #4, 1.043 for #5).
+        Defaults are 3 in edge cover (ACI 318 for concrete cast against earth) and a lap of 40 bar
+        diameters. A 20 ft #4 bar runs about $12.75 (2026).
+      </p>
+      <Cite keys={["crsiBarSizes", "crsiCover", "crsiLapSplice", "homeDepotRebar"]} />
 
       <h2>Mulch</h2>
       <p>

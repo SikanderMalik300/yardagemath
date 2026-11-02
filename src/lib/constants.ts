@@ -337,7 +337,7 @@ export const PRICES = {
   retainingInstalledPerSqFt: 25, // VERIFY: 2026 segmental wall installed, within $15-35/sq ft (HomeGuide)
   capBlockEach: 2.5, // VERIFY
   mortarBag: 7.5, // VERIFY: 80 lb mortar mix
-  rebar20ftBar: 9.0, // VERIFY: #4 x 20 ft
+  rebar20ftBar: 12.75, // VERIFY: 2026 1/2 in x 20 ft #4 Grade 60 rebar, ~$12.75 (The Home Depot)
   groutPerCuYd: 170, // VERIFY
   peaGravelPerTon: 55, // VERIFY: bulk pea gravel national avg
   gravelPerTon: 45, // VERIFY: 2026 bulk crushed stone, within $30-60/ton (Gravel Monkey)
