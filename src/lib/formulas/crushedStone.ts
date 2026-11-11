@@ -40,8 +40,9 @@ export const STONE_DEPTH_PRESETS = [
   { label: "Base", depthIn: 6 },
 ] as const;
 
-/** Truck sizes in tons. Default 15 (tandem). VERIFY against the cited dump-truck source. */
-export const STONE_TRUCK_TONS = [10, 15, 20] as const;
+/** Truck sizes in tons. Default 14 (full-size). A full-size dump truck carries up
+ * to about 14 tons, smaller trucks about 6.5 to 7.5 tons (Dirt Connections). */
+export const STONE_TRUCK_TONS = [7, 14] as const;
 
 export interface StoneArea {
   shape: StoneShape;

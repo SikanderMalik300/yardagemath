@@ -19,7 +19,7 @@ const CR = STONE_TYPES.crusherRun.density; // 1.50
 
 const base: Omit<StoneInput, "areas" | "densityTonsPerCuYd" | "depthIn"> = {
   wastePct: 5,
-  truckTons: 15,
+  truckTons: 14,
   pricePerTon: STONE_PRICE_PER_TON.s57,
 };
 const run = (sqft: number, depthIn: number, density: number, over: Partial<StoneInput> = {}) =>
@@ -46,12 +46,13 @@ describe("crushed stone - known answers", () => {
     expect(r.truckloads).toBe(1);
   });
 
-  it("example 2: 12x24 ft base, crusher run, 6 in -> 144 cu ft, 5.33 cu yd, 8.00 t, 8.40 with waste", () => {
+  it("example 2: 12x24 ft base, crusher run, 6 in -> 144 cu ft, 5.33 cu yd, 8.00 t, 8.40 with waste, 1 load at 14 t", () => {
     const r = run(12 * 24, 6, CR);
     expect(round(r.cubicFeet, 2)).toBe(144);
     expect(round(r.cubicYards, 2)).toBe(5.33);
     expect(round(r.tons, 2)).toBe(8);
     expect(round(r.tonsWithWaste, 2)).toBe(8.4);
+    expect(r.truckloads).toBe(1); // 8.40 / 14 -> 1
   });
 
   it("example 3: 10x10 ft path, #57, 3 in -> 25 cu ft, 0.93 cu yd, 1.30 t, 1.36 with waste", () => {
@@ -111,10 +112,17 @@ describe("crushed stone - known answers", () => {
     expect(Math.round(run(12 * 24, 4, S57).tons)).toBe(5);
   });
 
-  it("truckloads use ceilCount on tons with waste", () => {
-    expect(run(1000, 4, CR, { truckTons: 15 }).truckloads).toBe(2); // 19.44 / 15 -> 2
-    expect(run(1000, 4, CR, { truckTons: 20 }).truckloads).toBe(1); // 19.44 / 20 -> 1
-    expect(run(1000, 4, CR, { truckTons: 10 }).truckloads).toBe(2); // 19.44 / 10 -> 2
+  it("truckloads use ceilCount on tons with waste (default 14 t full-size truck)", () => {
+    expect(run(12 * 24, 4, S57).truckloads).toBe(1); // 5.23 / 14 -> 1
+    expect(run(12 * 24, 6, CR).truckloads).toBe(1); // 8.40 / 14 -> 1
+    expect(run(1000, 4, CR).truckloads).toBe(2); // 19.44 / 14 = 1.39 -> 2
+    expect(run(1000, 4, CR, { truckTons: 7 }).truckloads).toBe(3); // 19.44 / 7 = 2.78 -> 3
+  });
+
+  it("just over a full load rounds up: 14.01 tons gives 2 truckloads at 14 t", () => {
+    const r = run(772, 4, S57); // 772 sq ft, 4 in, #57 -> 14.01 tons with waste
+    expect(round(r.tonsWithWaste, 2)).toBe(14.01);
+    expect(r.truckloads).toBe(2);
   });
 
   it("cost = tons with waste x price per ton", () => {

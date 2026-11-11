@@ -7,7 +7,6 @@ import {
   STONE_TYPES,
   STONE_PRICE_PER_TON,
   STONE_DEPTH_PRESETS,
-  STONE_TRUCK_TONS,
   type StoneShape,
   type StoneTypeKey,
   type StoneInput,
@@ -35,7 +34,8 @@ const SHAPE_OPTS = [
 ];
 const TYPE_OPTS = (Object.keys(STONE_TYPES) as StoneTypeKey[]).map((k) => ({ value: k, label: STONE_TYPES[k].label }));
 const TRUCK_OPTS = [
-  ...STONE_TRUCK_TONS.map((t) => ({ value: String(t), label: `${t} tons${t === 15 ? " (tandem)" : ""}` })),
+  { value: "7", label: "7 tons (small)" },
+  { value: "14", label: "14 tons (full-size)" },
   { value: "custom", label: "Custom" },
 ];
 
@@ -45,7 +45,7 @@ export function CrushedStoneCalculator() {
   const [customLb, setCustomLb] = useState("2800");
   const [depth, setDepth] = useState("4");
   const [waste, setWaste] = useState("5");
-  const [truck, setTruck] = useState("15");
+  const [truck, setTruck] = useState("14");
   const [customTruck, setCustomTruck] = useState("12");
   const [price, setPrice] = useState(String(STONE_PRICE_PER_TON.s57));
 
@@ -81,7 +81,7 @@ export function CrushedStoneCalculator() {
   const remove = (i: number) => setAreas(areas.length > 1 ? areas.filter((_, idx) => idx !== i) : areas);
   const reset = () => {
     setAreas([newArea()]); setType("s57"); setCustomLb("2800"); setDepth("4"); setWaste("5");
-    setTruck("15"); setCustomTruck("12"); setPrice(String(STONE_PRICE_PER_TON.s57));
+    setTruck("14"); setCustomTruck("12"); setPrice(String(STONE_PRICE_PER_TON.s57));
   };
 
   const summary = `Crushed stone: ${fmtNumber(round(result.tonsWithWaste, 2))} tons (${fmtNumber(round(result.cubicYards, 2))} cu yd) of ${STONE_TYPES[type].label} with ${waste}% waste, ${fmtInt(result.truckloads)} truckload${result.truckloads === 1 ? "" : "s"}. Cost ${fmtUSD(result.cost)}., yardagemath.com/${SLUG}/`;
@@ -149,7 +149,7 @@ export function CrushedStoneCalculator() {
               ))}
             </div>
             <Field label="Waste (%)" htmlFor="waste"><NumberInput id="waste" value={waste} onChange={setWaste} suffix="%" /></Field>
-            <Field label="Truck size" htmlFor="truck" hint="A tandem dump truck carries about 13 to 15 tons.">
+            <Field label="Truck size" htmlFor="truck" hint="A full-size dump truck carries up to about 14 tons.">
               <Select id="truck" value={truck} onChange={setTruck} options={TRUCK_OPTS} />
             </Field>
             {truck === "custom" && (

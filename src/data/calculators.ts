@@ -4065,7 +4065,7 @@ export const calculators: Calculator[] = [
       example2: [
         "1,000 sq ft parking, crusher run (1.50 tons per cu yd), 4 in:",
         "333.33 cu ft → 12.35 cu yd → 18.52 tons",
-        "19.44 tons with waste, 2 truckloads at 15 tons",
+        "19.44 tons with waste, 2 truckloads at 14 tons",
       ],
     },
     notCovered:
@@ -4136,7 +4136,7 @@ export const calculators: Calculator[] = [
       },
       {
         q: "How many tons of stone are in a dump truck?",
-        a: "A tandem dump truck often carries about 13 to 15 tons, and larger trucks carry about 20. Ask your supplier for their load size.",
+        a: "A full-size dump truck carries up to about 14 tons, or 10 to 14 cubic yards. Smaller trucks carry about 6.5 to 7.5 tons. Ask your supplier for their load size.",
       },
       {
         q: "Is crushed stone the same as gravel?",
