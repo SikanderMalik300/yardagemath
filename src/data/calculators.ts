@@ -4058,12 +4058,12 @@ export const calculators: Calculator[] = [
         "with waste = tons × 1.05;  loads = ceil(tons ÷ truck tons)",
       ],
       example: [
-        "12 by 24 ft driveway top, #57 (1.40 t/yd), 4 in:",
+        "12 by 24 ft driveway surface, #57 (1.40 tons per cu yd), 4 in:",
         "96 cu ft ÷ 27 = 3.56 cu yd",
         "3.56 × 1.40 = 4.98 tons, 5.23 with 5% waste, 1 truckload",
       ],
       example2: [
-        "1,000 sq ft parking, crusher run (1.50 t/yd), 4 in:",
+        "1,000 sq ft parking, crusher run (1.50 tons per cu yd), 4 in:",
         "333.33 cu ft → 12.35 cu yd → 18.52 tons",
         "19.44 tons with waste, 2 truckloads at 15 tons",
       ],
