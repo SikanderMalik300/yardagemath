@@ -23,13 +23,18 @@ export const STONE_TYPES = {
 } as const;
 export type StoneTypeKey = keyof typeof STONE_TYPES;
 
-/** Default price per ton by size. VERIFY against the cited supplier / cost-guide prices. */
+/**
+ * Default price per ton by size, the midpoint of the cited Gravel Monkey 2026
+ * ranges: #57 / #3 / #8 use the 3/4 in crushed stone range $30-60 (midpoint $45);
+ * crusher run uses $25-50 (midpoint $37.50). Gravel Monkey does not list stone
+ * dust/screenings, so screenings uses the crusher run midpoint $37.50.
+ */
 export const STONE_PRICE_PER_TON: Record<StoneTypeKey, number> = {
   s57: 45,
-  crusherRun: 35,
-  s3: 40,
+  crusherRun: 37.5,
+  s3: 45,
   s8: 45,
-  screenings: 30,
+  screenings: 37.5,
   custom: 45,
 };
 

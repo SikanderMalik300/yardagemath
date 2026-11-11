@@ -223,7 +223,7 @@ export const SOURCES = {
     title: "Gravel prices in 2026. bulk per ton: 3/4 in crushed stone $30-60, crusher run $25-50, road base $20-45, pea gravel $40-75, river rock $50-110",
     publisher: "Gravel Monkey (2026 cost guide)",
     url: "https://mygravelmonkey.com/blog/gravel-prices-2026-cost-per-ton-yard-truckload/",
-    checked: "2026-10-14",
+    checked: "2026-11-11",
   },
   sandSupplierWeight: {
     id: "sandSupplierWeight",

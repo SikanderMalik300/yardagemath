@@ -125,9 +125,21 @@ describe("crushed stone - known answers", () => {
     expect(r.truckloads).toBe(2);
   });
 
+  it("default prices are the cited midpoints: #57/#3/#8 $45, crusher run and screenings $37.50", () => {
+    expect(STONE_PRICE_PER_TON.s57).toBe(45);
+    expect(STONE_PRICE_PER_TON.s3).toBe(45);
+    expect(STONE_PRICE_PER_TON.s8).toBe(45);
+    expect(STONE_PRICE_PER_TON.crusherRun).toBe(37.5);
+    expect(STONE_PRICE_PER_TON.screenings).toBe(37.5);
+  });
+
   it("cost = tons with waste x price per ton", () => {
-    const r = run(12 * 24, 4, S57, { pricePerTon: 45 });
-    expect(round(r.cost, 2)).toBe(round(r.tonsWithWaste * 45, 2));
+    // #57 default $45: 5.23 t with waste -> about $235
+    const s57 = run(12 * 24, 4, S57, { pricePerTon: STONE_PRICE_PER_TON.s57 });
+    expect(round(s57.cost, 0)).toBe(235);
+    // crusher run default $37.50: 8.40 t with waste -> $315
+    const cr = run(12 * 24, 6, CR, { pricePerTon: STONE_PRICE_PER_TON.crusherRun });
+    expect(round(cr.cost, 2)).toBe(315);
   });
 
   it("zero / empty input is safe", () => {

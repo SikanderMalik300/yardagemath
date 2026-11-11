@@ -222,7 +222,7 @@ export default function HowWeCalculatePage() {
         the open-graded vs dense-graded split described by Vulcan Materials and Luck Stone. Coverage per
         ton is (27 ÷ density) ÷ (depth ÷ 12), so a ton of #57 covers about 58 sq ft at 4 in and crusher
         run about 54. Truckloads = tons with waste ÷ truck tons, rounded up, with a tandem dump truck
-        holding about 13 to 15 tons. Prices are 2026 estimates of about $30 to $45 per ton by size.
+        holding up to about 14 tons. Prices are 2026 estimates of about $37 to $45 per ton by size.
       </p>
       <Cite keys={["vulcanAggregates", "luckstoneCrusherRun", "dirtConnStoneWeight", "dirtConnDumpTruck", "dirtConn57Cost"]} />
 
