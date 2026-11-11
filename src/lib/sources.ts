@@ -512,6 +512,41 @@ export const SOURCES = {
     url: "https://www.homedepot.com/p/1-2-in-x-20-ft-4-Rebar-609579/206188503",
     checked: "2026-11-02",
   },
+  vulcanAggregates: {
+    id: "vulcanAggregates",
+    title: "Construction Aggregates. Stone grades include #2-#3, #57, #67, #7, #78, #8-#9 and #10 screenings; base stone is a compactable blend for road and driveway foundations, coarse clean stone is used for drainage and structural fill, and fine aggregates for bedding and leveling",
+    publisher: "Vulcan Materials (quarry)",
+    url: "https://www.vulcanmaterials.com/construction-materials/products-and-services/construction-aggregates",
+    checked: "2026-11-11",
+  },
+  luckstoneCrusherRun: {
+    id: "luckstoneCrusherRun",
+    title: "Crusher Run. A compactable base aggregate used for driveways, parking areas, pathways, road base and sub-base, and pipe bedding",
+    publisher: "Luck Stone (quarry)",
+    url: "https://www.luckstone.com/product/crusher-run",
+    checked: "2026-11-11",
+  },
+  dirtConnStoneWeight: {
+    id: "dirtConnStoneWeight",
+    title: "How many tons of #57 stone are in a cubic yard. About 1.4 tons per cubic yard of #57 crushed stone",
+    publisher: "Dirt Connections (aggregate supplier)",
+    url: "https://www.dirtconnections.com/how-many-tons-of-57-stone-are-in-a-cubic-yard/",
+    checked: "2026-11-11",
+  },
+  dirtConnDumpTruck: {
+    id: "dirtConnDumpTruck",
+    title: "Dump truck hauling. A full-sized dump truck carries up to about 28,000 lb (about 14 tons) and 10 to 14 cubic yards; smaller trucks carry roughly 6.5 to 7.5 tons",
+    publisher: "Dirt Connections (aggregate supplier)",
+    url: "https://www.dirtconnections.com/what-is-dump-truck-hauling/",
+    checked: "2026-11-11",
+  },
+  dirtConn57Cost: {
+    id: "dirtConn57Cost",
+    title: "How much does a ton of #57 stone cost. About $40 to $65 per ton depending on order size; a truckload is roughly 10 to 12 cubic yards or 16 tons",
+    publisher: "Dirt Connections (aggregate supplier)",
+    url: "https://www.dirtconnections.com/how-much-does-a-ton-of-57-stone-cost/",
+    checked: "2026-11-11",
+  },
 } as const;
 
 export type SourceKey = keyof typeof SOURCES;
@@ -549,6 +584,7 @@ export const CALCULATOR_SOURCES: Record<string, SourceKey[]> = {
   "gutter-slope-calculator": ["pnnlGutters", "englertGutters"],
   "rip-rap-calculator": ["fhwaHec11", "nchrp568"],
   "rebar-calculator": ["crsiBarSizes", "crsiCover", "crsiLapSplice", "homeDepotRebar"],
+  "crushed-stone-calculator": ["vulcanAggregates", "luckstoneCrusherRun", "dirtConnStoneWeight", "dirtConnDumpTruck", "dirtConn57Cost", "gravelCost2026"],
 };
 
 export function sourcesForTool(slug: string): Source[] {

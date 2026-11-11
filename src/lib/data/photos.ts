@@ -81,6 +81,7 @@ export const TOOL_PHOTOS: Record<string, Photo> = {
   "landscape-materials-calculator": p("9890699", "Magda Ehlers", "Brown bark mulch in a garden bed", ["landscape-materials-calculator"]),
   "mulch-calculator": p("5807154", "Anastasiia", "A freshly mulched flower bed with white crocuses in spring", ["mulch-calculator"]),
   "gravel-calculator": p("9685866", "Magda Ehlers", "A surface of grey crushed gravel stone in daylight", ["gravel-calculator"]),
+  "crushed-stone-calculator": p("31096912", "B.O. Minh", "Stockpiles of grey crushed stone at a quarry with screening conveyors under a blue sky", ["crushed-stone-calculator"], 0.5, 0.75),
   "sand-calculator": p("17268238", "David Iloba", "A heap of clean tan building sand in daylight", ["sand-calculator"]),
   "paver-calculator": p("36866669", "Daniel Agundiz", "A stone paver walkway with a gravel border in a garden", ["paver-calculator"]),
   "paver-base-calculator": p("38940657", "Kamil Cicila", "A plate compactor on a gravel paver base", ["paver-base-calculator"]),

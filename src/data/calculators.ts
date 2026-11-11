@@ -149,6 +149,7 @@ export const categories: Record<CategorySlug, Category> = {
       { project: "Gravel base and bedding sand under pavers", slug: "paver-base-calculator" },
       { project: "Dry-stacked block retaining wall", slug: "retaining-wall-calculator" },
       { project: "Gravel for a driveway, path or patio", slug: "gravel-calculator" },
+      { project: "Crushed stone by size (#57, #411, crusher run)", slug: "crushed-stone-calculator" },
       { project: "Asphalt or blacktop driveway", slug: "asphalt-calculator" },
       { project: "Sand for a sandbox, paver base or fill", slug: "sand-calculator" },
       { project: "Pea gravel for a patio, path or playground", slug: "pea-gravel-calculator" },
@@ -1731,9 +1732,9 @@ export const calculators: Calculator[] = [
     sources: ["state DOT riprap gradation tables", "USACE/FHWA riprap design guidance"],
     warning:
       "For shoreline or channel work, follow your engineer or local permit requirements.",
-    related: ["gravel-calculator", "cubic-yard-calculator", "pea-gravel-calculator", "landscape-materials-calculator"],
+    related: ["crushed-stone-calculator", "gravel-calculator", "cubic-yard-calculator", "pea-gravel-calculator", "landscape-materials-calculator"],
     datePublished: "2026-10-07",
-    lastUpdated: "2026-10-22",
+    lastUpdated: "2026-11-11",
     imageAlt: "Rip rap calculator diagram of a stone layer on a slope with thickness labelled",
   },
 
@@ -2556,6 +2557,7 @@ export const calculators: Calculator[] = [
     ],
     sources: ["#57 gravel weight (1.4 t/yd)", "Driveway gravel layers (Gravelshop)", "2026 gravel prices"],
     related: [
+      "crushed-stone-calculator",
       "landscape-rock-calculator",
       "paver-calculator",
       "paver-base-calculator",
@@ -2571,7 +2573,7 @@ export const calculators: Calculator[] = [
       "fence-post-concrete-calculator",
     ],
     datePublished: "2026-10-14",
-    lastUpdated: "2026-10-22",
+    lastUpdated: "2026-11-11",
     imageAlt: "Gravel calculator diagram: driveway layers and the length, width and depth the calculator uses.",
   },
 
@@ -3028,6 +3030,7 @@ export const calculators: Calculator[] = [
     ],
     sources: ["Base depth and compaction (Belgard)", "Paver base bag size (Quikrete)", "2026 base prices"],
     related: [
+      "crushed-stone-calculator",
       "paver-calculator",
       "asphalt-calculator",
       "retaining-wall-calculator",
@@ -3037,7 +3040,7 @@ export const calculators: Calculator[] = [
       "landscape-materials-calculator",
     ],
     datePublished: "2026-10-17",
-    lastUpdated: "2026-10-26",
+    lastUpdated: "2026-11-11",
     imageAlt: "Paver base diagram: compacted gravel base and bedding sand under pavers, with the length and width the calculator uses.",
   },
 
@@ -3394,6 +3397,7 @@ export const calculators: Calculator[] = [
       "2026 landscape rock prices (HomeGuide)",
     ],
     related: [
+      "crushed-stone-calculator",
       "gravel-calculator",
       "mulch-calculator",
       "landscape-materials-calculator",
@@ -3401,7 +3405,7 @@ export const calculators: Calculator[] = [
       "paver-calculator",
     ],
     datePublished: "2026-10-20",
-    lastUpdated: "2026-10-22",
+    lastUpdated: "2026-11-11",
     imageAlt: "Landscape rock diagram: rock depth over landscape fabric, and suggested depth by rock size.",
   },
   /* ---------------------------------------------------------------- 27 */
@@ -3530,13 +3534,14 @@ export const calculators: Calculator[] = [
     ],
     related: [
       "concrete-slab-cost-calculator",
+      "crushed-stone-calculator",
       "gravel-calculator",
       "paver-base-calculator",
       "yards-of-concrete-calculator",
       "paver-calculator",
     ],
     datePublished: "2026-10-21",
-    lastUpdated: "2026-10-22",
+    lastUpdated: "2026-11-11",
     imageAlt: "Asphalt calculator diagram: compacted asphalt over a gravel base, with the length, width and thickness the calculator uses.",
   },
   /* ---------------------------------------------------------------- 28 */
@@ -4017,6 +4022,143 @@ export const calculators: Calculator[] = [
     datePublished: "2026-11-02",
     lastUpdated: "2026-11-02",
     imageAlt: "Rebar calculator diagram: rebar grid with spacing, edge cover and a lap splice, and the bar raised on a chair.",
+  },
+
+  /* ---------------------------------------------------------------- 32 (batch 5, day 1) */
+  {
+    slug: "crushed-stone-calculator",
+    category: "landscaping",
+    title: "Crushed Stone Calculator – Tons & Yards by Stone Size",
+    metaDescription:
+      "Work out how much crushed stone you need by size: #57, #411, crusher run and more. Enter area and depth to get tons, cubic yards, truckloads and cost.",
+    h1: "Crushed Stone Calculator",
+    primaryKeyword: "crushed stone calculator",
+    secondaryKeywords: [
+      "stone calculator",
+      "how much crushed stone do i need",
+      "57 stone calculator",
+      "crusher run calculator",
+      "how many tons of stone do i need",
+      "how much does a ton of crushed stone cover",
+    ],
+    cardDescription: "How much crushed stone by size (#57, #411, crusher run): tons, cubic yards, truckloads and cost.",
+    shortAnswer:
+      "A 12 by 24 foot driveway topped with 4 inches of #57 stone needs about 3.6 cubic yards, or 5 tons. A ton of #57 stone covers about 58 square feet at 4 inches deep. Pick your stone size and depth below to get tons, yards, truckloads and cost.",
+    howTo: [
+      "Measure each area and pick a shape. Add more areas if you need to.",
+      "Choose the stone size. Quarries sell crushed stone by number, like #57 or #411.",
+      "Pick a depth: about 2 inches for a top layer, 4 for a driveway surface, 6 for a base.",
+      "Keep 5% extra, then read the tons and truckloads.",
+    ],
+    formula: {
+      plain: [
+        "cu ft = sq ft × depth ÷ 12",
+        "cu yd = cu ft ÷ 27",
+        "tons = cu yd × density (1.40 for #57, 1.50 for crusher run)",
+        "with waste = tons × 1.05;  loads = ceil(tons ÷ truck tons)",
+      ],
+      example: [
+        "12 by 24 ft driveway top, #57 (1.40 t/yd), 4 in:",
+        "96 cu ft ÷ 27 = 3.56 cu yd",
+        "3.56 × 1.40 = 4.98 tons, 5.23 with 5% waste, 1 truckload",
+      ],
+      example2: [
+        "1,000 sq ft parking, crusher run (1.50 t/yd), 4 in:",
+        "333.33 cu ft → 12.35 cu yd → 18.52 tons",
+        "19.44 tons with waste, 2 truckloads at 15 tons",
+      ],
+    },
+    notCovered:
+      "It estimates loose crushed stone for a flat area at one depth. It doesn't design driveway layers, drainage or base for heavy trucks, and it doesn't count geotextile fabric or edging. Stone weights vary by quarry and moisture, so check your supplier's tons per yard before ordering.",
+    tables: [
+      {
+        title: "Crushed stone sizes, uses and weight",
+        intro: "What each size is, what it is used for, and its weight. Clean open-graded stone runs about 1.40 tons per cubic yard; dense graded stone and fines run about 1.50.",
+        columns: [
+          { label: "Stone" },
+          { label: "Typical size" },
+          { label: "Common uses" },
+          { label: "Tons per cu yd", num: true },
+        ],
+        rows: [
+          ["#57", "about 3/4 to 1 in", "drainage, driveway top layer, behind walls", "1.40"],
+          ["Crusher run / #411 / dense grade", "1 in and down with fines", "driveway and paver base, compacts hard", "1.50"],
+          ["#3", "about 1.5 to 2.5 in", "driveway first layer, culverts", "1.40"],
+          ["#8", "about 3/8 to 1/2 in", "top dressing, chip seal, small drainage", "1.40"],
+          ["Stone dust / screenings", "fines", "paver bedding, setting stone", "1.50"],
+        ],
+        footnote: "Sizes, uses and the open-graded vs dense-graded split follow Vulcan Materials and Luck Stone. Weights vary by quarry and moisture.",
+      },
+      {
+        title: "Tons of #57 stone (1.40 tons per cu yd, before waste)",
+        columns: [
+          { label: "Area" },
+          { label: "2 in", num: true },
+          { label: "3 in", num: true },
+          { label: "4 in", num: true },
+          { label: "6 in", num: true },
+        ],
+        rows: [
+          ["100 sq ft", "0.86", "1.30", "1.73", "2.59"],
+          ["250 sq ft", "2.16", "3.24", "4.32", "6.48"],
+          ["500 sq ft", "4.32", "6.48", "8.64", "12.96"],
+          ["1,000 sq ft", "8.64", "12.96", "17.28", "25.93"],
+        ],
+        footnote: "Tons of #57 stone at 1.40 tons per cubic yard, before waste. Add about 5% extra, and more for crusher run, which is heavier.",
+      },
+    ],
+    tips: [
+      "Ask for stone by its size number. \"Gravel\" can mean anything from pea gravel to crusher run.",
+      "Use crusher run or #411 where you need a hard, compacted base, and clean #57 where water needs to drain.",
+      "Driveways often use a layer of large #3 stone, then crusher run, then a thin top of #57 or #8.",
+      "Most quarries sell by the ton and have a minimum load. Ask about delivery fees before you compare prices.",
+    ],
+    faqs: [
+      {
+        q: "How much crushed stone do I need?",
+        a: "Multiply the area in square feet by the depth in inches, divide by 12 for cubic feet, then by 27 for cubic yards. Multiply by about 1.4 for tons of #57 stone. A 12 by 24 foot area at 4 inches needs about 5 tons.",
+      },
+      {
+        q: "How much does a ton of crushed stone cover?",
+        a: "A ton of #57 stone covers about 116 square feet at 2 inches, 77 at 3 inches and 58 at 4 inches. Crusher run is a bit heavier and covers about 54 square feet at 4 inches.",
+      },
+      {
+        q: "What is #57 stone used for?",
+        a: "#57 is clean crushed stone of about 3/4 to 1 inch with no fines. It drains well, so it's used for drainage, behind retaining walls and as a driveway top layer.",
+      },
+      {
+        q: "What is crusher run?",
+        a: "Crusher run, also sold as #411 or dense grade, is crushed stone mixed with stone dust. It packs down hard, so it's used as a base under driveways, patios and pavers.",
+      },
+      {
+        q: "How much does a yard of crushed stone weigh?",
+        a: "About 1.4 tons for #57 stone and about 1.5 tons for crusher run. Wet stone weighs more.",
+      },
+      {
+        q: "How many tons of stone are in a dump truck?",
+        a: "A tandem dump truck often carries about 13 to 15 tons, and larger trucks carry about 20. Ask your supplier for their load size.",
+      },
+      {
+        q: "Is crushed stone the same as gravel?",
+        a: "Not quite. Crushed stone is quarried rock broken into angular pieces, while gravel is often naturally rounded. Angular stone locks together better for driveways and bases.",
+      },
+    ],
+    sources: [
+      "Stone sizes and uses (Vulcan Materials, Luck Stone)",
+      "#57 weight, about 1.4 tons per cu yd (Dirt Connections)",
+      "Dump truck load size (Dirt Connections)",
+      "2026 crushed stone prices per ton (Dirt Connections, Gravel Monkey)",
+    ],
+    related: [
+      "gravel-calculator",
+      "paver-base-calculator",
+      "landscape-rock-calculator",
+      "rip-rap-calculator",
+      "asphalt-calculator",
+    ],
+    datePublished: "2026-11-11",
+    lastUpdated: "2026-11-11",
+    imageAlt: "Crushed stone diagram: driveway layers by stone size, and the relative size of common stone numbers.",
   },
 ];
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { computeGravel, GRAVEL_TYPES, type GravelShape, type GravelTypeKey, type GravelInput } from "@/lib/formulas/gravel";
 import { round } from "@/lib/formulas/units";
@@ -210,6 +211,11 @@ export function GravelCalculator() {
               <SecondaryItem label="Coverage per ton" value={`${fmtInt(result.coveragePerTon)} sq ft`} />
               <SecondaryItem label="Estimated cost" value={fmtUSD(result.cost)} />
             </SecondaryResults>
+
+            <p style={{ fontSize: "0.875rem", marginTop: "0.75rem" }}>
+              Ordering by stone size, like #57 or crusher run?{" "}
+              <Link href="/crushed-stone-calculator/" prefetch={false}>Use the Crushed Stone Calculator.</Link>
+            </p>
 
             <ShowMath>
               <MathLine>area = {fmtNumber(round(result.areaSqFt, 1))} sq ft</MathLine>

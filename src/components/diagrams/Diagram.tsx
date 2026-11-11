@@ -817,6 +817,58 @@ function RebarDiagram({ title }: { title: string }) {
   );
 }
 
+function CrushedStoneDiagram({ title }: { title: string }) {
+  const stone = "#cfd4d2";
+  const stoneMid = "#b9c0bd";
+  const stoneDark = "#9aa29e";
+  const x0 = 18, w = 132;
+  return (
+    <Frame title={title}>
+      {/* Left: driveway cross-section with three stone layers */}
+      {/* soil below */}
+      <rect x={x0} y="148" width={w} height="14" fill="#e6ded2" stroke={LINE} strokeWidth="1" />
+      {/* #3 base (bottom, largest stone) */}
+      <rect x={x0} y="112" width={w} height="36" fill={stoneDark} stroke={LINE} strokeWidth="1.2" />
+      {[[34, 130], [58, 122], [86, 132], [114, 124], [138, 134]].map(([cx, cy], k) => (
+        <circle key={`b${k}`} cx={cx} cy={cy} r="5.5" fill="#fff" opacity="0.28" />
+      ))}
+      <text x={x0 + w - 4} y="134" textAnchor="end" fill="#fff" fontSize="8.5" fontWeight="600">#3 base</text>
+      {/* crusher run (middle, dense with fines) */}
+      <rect x={x0} y="90" width={w} height="22" fill={stoneMid} stroke={LINE} strokeWidth="1.2" />
+      {[30, 50, 70, 90, 110, 130].map((cx, k) => (
+        <circle key={`m${k}`} cx={cx} cy={101} r="2.1" fill={LINE} opacity="0.45" />
+      ))}
+      <text x={x0 + w - 4} y="104" textAnchor="end" fill={LINE} fontSize="8.5" fontWeight="600">crusher run</text>
+      {/* #57 top (clean) */}
+      <rect x={x0} y="68" width={w} height="22" fill={stone} stroke={LINE} strokeWidth="1.2" />
+      {[32, 56, 80, 104, 128].map((cx, k) => (
+        <circle key={`t${k}`} cx={cx} cy={79} r="3.4" fill="#fff" stroke={LINE} strokeWidth="0.5" />
+      ))}
+      <text x={x0 + w - 4} y="82" textAnchor="end" fill={LINE} fontSize="8.5" fontWeight="600">#57 top</text>
+      {/* depth bracket */}
+      <line x1="12" y1="68" x2="12" y2="148" stroke={BRAND} strokeWidth="1" />
+      <line x1="9" y1="68" x2="15" y2="68" stroke={BRAND} strokeWidth="1" />
+      <line x1="9" y1="90" x2="15" y2="90" stroke={BRAND} strokeWidth="1" />
+      <line x1="9" y1="112" x2="15" y2="112" stroke={BRAND} strokeWidth="1" />
+      <line x1="9" y1="148" x2="15" y2="148" stroke={BRAND} strokeWidth="1" />
+      <text x={x0 + w / 2} y="60" textAnchor="middle" fill={LINE} fontSize="9">driveway layers (side view)</text>
+
+      {/* Right: relative stone sizes, large to small */}
+      <circle cx="202" cy="92" r="15" fill={stoneDark} stroke={LINE} strokeWidth="1" />
+      <circle cx="238" cy="96" r="10" fill={stoneMid} stroke={LINE} strokeWidth="1" />
+      <circle cx="266" cy="99" r="6.5" fill={stone} stroke={LINE} strokeWidth="1" />
+      {[[286, 100], [291, 103], [296, 100], [289, 106], [294, 107]].map(([cx, cy], k) => (
+        <circle key={`d${k}`} cx={cx} cy={cy} r="1.5" fill={stoneDark} />
+      ))}
+      <text x="202" y="120" textAnchor="middle" fill={LINE} fontSize="8">#3</text>
+      <text x="238" y="120" textAnchor="middle" fill={LINE} fontSize="8">#57</text>
+      <text x="266" y="120" textAnchor="middle" fill={LINE} fontSize="8">#8</text>
+      <text x="291" y="120" textAnchor="middle" fill={LINE} fontSize="7.5">dust</text>
+      <text x="246" y="66" textAnchor="middle" fill={LINE} fontSize="9">relative size</text>
+    </Frame>
+  );
+}
+
 /** Pick a diagram appropriate to the tool. */
 export function Diagram({
   slug,
@@ -854,6 +906,8 @@ export function Diagram({
     node = <GrassSeedDiagram title={alt} />;
   } else if (slug === "rebar-calculator") {
     node = <RebarDiagram title={alt} />;
+  } else if (slug === "crushed-stone-calculator") {
+    node = <CrushedStoneDiagram title={alt} />;
   } else if (slug === "yards-of-concrete-calculator") {
     node = <ConcreteShapes title={alt} />;
   } else if (slug === "concrete-block-weight") {

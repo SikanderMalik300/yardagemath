@@ -101,7 +101,7 @@ export default function HowWeCalculatePage() {
       title="How We Calculate"
       intro="Every number our calculators show comes from the sources below. Values are checked against the sources listed. Materials vary, so every value is editable in the calculator. Confirm final quantities with your supplier."
       updated="2026-10-22"
-      jsonLd={utilityWebPageJsonLd({ path: "/how-we-calculate/", name: "How We Calculate", datePublished: "2026-10-07", dateModified: "2026-11-02", withAuthor: true })}
+      jsonLd={utilityWebPageJsonLd({ path: "/how-we-calculate/", name: "How We Calculate", datePublished: "2026-10-07", dateModified: "2026-11-11", withAuthor: true })}
     >
       <h2>Core formulas</h2>
       <p>All volume tools share the same geometry, done in feet and converted at the end:</p>
@@ -213,6 +213,18 @@ export default function HowWeCalculatePage() {
         #57 or similar on top. The default price is a 2026 estimate of about $45 per ton.
       </p>
       <Cite keys={["gravelDensity57", "gravelDriveway", "gravelCost2026"]} />
+
+      <h2>Crushed stone by size</h2>
+      <p>
+        The crushed stone page uses the same yard math but sells by quarry size number. Clean,
+        open-graded stone (#57, #3, #8) runs about 1.40 tons per cubic yard, while dense graded stone
+        and fines (crusher run, also sold as #411, and stone dust or screenings) run about 1.50, matching
+        the open-graded vs dense-graded split described by Vulcan Materials and Luck Stone. Coverage per
+        ton is (27 ÷ density) ÷ (depth ÷ 12), so a ton of #57 covers about 58 sq ft at 4 in and crusher
+        run about 54. Truckloads = tons with waste ÷ truck tons, rounded up, with a tandem dump truck
+        holding about 13 to 15 tons. Prices are 2026 estimates of about $30 to $45 per ton by size.
+      </p>
+      <Cite keys={["vulcanAggregates", "luckstoneCrusherRun", "dirtConnStoneWeight", "dirtConnDumpTruck", "dirtConn57Cost"]} />
 
       <h2>Sand</h2>
       <p>

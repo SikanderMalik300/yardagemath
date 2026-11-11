@@ -28,6 +28,10 @@ export const SEARCH_KEYWORDS: Record<string, string[]> = {
   // query, which beats Pea Gravel's name-contains match), then Pea Gravel, then
   // Cubic Yard via its keyword.
   "gravel-calculator": ["gravel", "crushed stone", "rock", "driveway", "#57", "crusher run", "road base", "river rock", "tons", "base"],
+  // "crushed stone" resolves here first (name starts with it); "stone", "57 stone"
+  // and "crusher run" are pinned here via QUERY_PRIORITY, ahead of the Gravel page's
+  // keywords. Plain "gravel" stays on the Gravel Calculator.
+  "crushed-stone-calculator": ["stone", "crushed stone", "#57 stone", "57 stone", "#411", "crusher run", "rock", "quarry", "screenings", "base stone"],
   // "sand" resolves to the Sand Calculator first (its name starts with the query).
   "sand-calculator": ["sand", "play sand", "sandbox", "paver sand", "leveling sand", "mason sand", "concrete sand", "bedding", "polymeric"],
   // "paver" resolves here first (name starts with it); "patio" is forced here first
@@ -93,6 +97,12 @@ const QUERY_PRIORITY: Record<string, string> = {
   fence: "fence-post-concrete-calculator",
   // rebar queries land on the Rebar Calculator first, ahead of the block-wall page.
   rebar: "rebar-calculator",
+  // crushed-stone-by-size queries land on the Crushed Stone Calculator first, ahead
+  // of the Gravel and Pea Gravel pages. Plain "gravel" still goes to the Gravel page.
+  stone: "crushed-stone-calculator",
+  "crushed stone": "crushed-stone-calculator",
+  "57 stone": "crushed-stone-calculator",
+  "crusher run": "crushed-stone-calculator",
   // new-lawn queries land on the Sod Calculator first.
   sod: "sod-calculator",
   turf: "sod-calculator",
