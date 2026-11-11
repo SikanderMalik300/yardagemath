@@ -103,6 +103,15 @@ describe("home search", () => {
     expect(d).toContain("concrete-slab-cost-calculator");
   });
 
+  it("'stone', 'crushed stone', '57 stone', 'crusher run' and 'base stone' resolve to the Crushed Stone Calculator first; 'gravel' still goes to Gravel", () => {
+    expect(slugs("stone")[0]).toBe("crushed-stone-calculator");
+    expect(slugs("crushed stone")[0]).toBe("crushed-stone-calculator");
+    expect(slugs("57 stone")[0]).toBe("crushed-stone-calculator");
+    expect(slugs("crusher run")[0]).toBe("crushed-stone-calculator");
+    expect(slugs("base stone")[0]).toBe("crushed-stone-calculator");
+    expect(slugs("gravel")[0]).toBe("gravel-calculator");
+  });
+
   it("partial words match (e.g. 'grav' -> gravel)", () => {
     expect(slugs("grav")).toContain("pea-gravel-calculator");
   });
