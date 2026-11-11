@@ -4083,11 +4083,11 @@ export const calculators: Calculator[] = [
         rows: [
           ["#57", "about 3/4 to 1 in", "drainage, driveway top layer, behind walls", "1.40"],
           ["Crusher run / #411 / dense grade", "1 in and down with fines", "driveway and paver base, compacts hard", "1.50"],
-          ["#3", "about 1.5 to 2.5 in", "driveway first layer, culverts", "1.40"],
-          ["#8", "about 3/8 to 1/2 in", "top dressing, chip seal, small drainage", "1.40"],
-          ["Stone dust / screenings", "fines", "paver bedding, setting stone", "1.50"],
+          ["#3", "about 1.5 to 2.5 in", "driveway first layer, culverts", "about 1.40 (estimate)"],
+          ["#8", "about 3/8 to 1/2 in", "top dressing, chip seal, small drainage", "about 1.40 (estimate)"],
+          ["Stone dust / screenings", "fines", "paver bedding, setting stone", "about 1.50 (estimate)"],
         ],
-        footnote: "Sizes, uses and the open-graded vs dense-graded split follow Vulcan Materials and Luck Stone. Weights vary by quarry and moisture.",
+        footnote: "Sizes, uses and the open-graded vs dense-graded split follow Vulcan Materials and Luck Stone. The #57 and crusher run weights are sourced; #3, #8 and screenings are estimates based on that split. Weights vary by quarry and moisture, so ask your supplier for tons per yard.",
       },
       {
         title: "Tons of #57 stone (1.40 tons per cu yd, before waste)",
