@@ -554,6 +554,13 @@ export const SOURCES = {
     url: "https://www.quikrete.com/calculator/main.asp",
     checked: "2026-11-28",
   },
+  quikreteSandCalc: {
+    id: "quikreteSandCalc",
+    title: "Concrete Calculator (Play Sand). Manufacturer bag counts used to check this page",
+    publisher: "Quikrete",
+    url: "https://www.quikrete.com/calculator/main.asp",
+    checked: "2026-11-28",
+  },
 } as const;
 
 export type SourceKey = keyof typeof SOURCES;
@@ -576,7 +583,7 @@ export const CALCULATOR_SOURCES: Record<string, SourceKey[]> = {
   "cinder-block-fill-calculator": ["tccCoreFill", "ncmaTek21a", "quikreteConcrete"],
   "mulch-calculator": ["kstateMulch", "mulchBag2026", "mulchCost2026"],
   "gravel-calculator": ["gravelDensity57", "gravelDriveway", "gravelCost2026"],
-  "sand-calculator": ["sandSupplierWeight", "paverBedBelgard", "sandCost2026"],
+  "sand-calculator": ["sandSupplierWeight", "paverBedBelgard", "sandCost2026", "quikreteSandCalc"],
   "brick-calculator": ["biaTn10", "quikreteMortar", "homeGuideBrick"],
   "paver-calculator": ["nicolockPaver", "paverBedBelgard", "homeGuidePaver"],
   "paver-base-calculator": ["paverBedBelgard", "quikretePaverBase", "gravelCost2026"],

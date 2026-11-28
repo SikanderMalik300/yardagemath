@@ -2681,6 +2681,8 @@ export const calculators: Calculator[] = [
       },
     ],
     sources: ["Sand unit weight (supplier)", "Paver bedding depth (Belgard)", "2026 sand prices"],
+    fromSikander:
+      "We compared the bag counts with Quikrete's play sand calculator. For 100 square feet, it says 34, 51 and 67 bags of 50-lb sand at 2, 3 and 4 inches. With waste set to 0%, this page gives 34, 50 and 67, the same apart from one bag of rounding.",
     related: [
       "paver-base-calculator",
       "gravel-calculator",
@@ -2691,7 +2693,7 @@ export const calculators: Calculator[] = [
       "topsoil-calculator",
     ],
     datePublished: "2026-10-14",
-    lastUpdated: "2026-10-22",
+    lastUpdated: "2026-11-28",
     imageAlt: "Sand calculator diagram: paver bedding layer and a sandbox, the measurements the calculator uses.",
   },
 
