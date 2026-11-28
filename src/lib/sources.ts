@@ -547,6 +547,13 @@ export const SOURCES = {
     url: "https://www.dirtconnections.com/how-much-does-a-ton-of-57-stone-cost/",
     checked: "2026-11-11",
   },
+  quikreteFenceCalc: {
+    id: "quikreteFenceCalc",
+    title: "Concrete Calculator (Fast-Setting Concrete). Manufacturer bag counts used to check this page",
+    publisher: "Quikrete",
+    url: "https://www.quikrete.com/calculator/main.asp",
+    checked: "2026-11-28",
+  },
 } as const;
 
 export type SourceKey = keyof typeof SOURCES;
@@ -577,7 +584,7 @@ export const CALCULATOR_SOURCES: Record<string, SourceKey[]> = {
   "fill-dirt-calculator": ["ottrFillDirt", "homeGuideFillDirt"],
   "landscape-rock-calculator": ["owsLavaRock", "carrollsPebbles", "patuxentMarble", "earthStoneRockSizes", "quikretePaverBase", "homeGuideLandscapeRock"],
   "asphalt-calculator": ["asphaltInstituteWeight", "iapaDriveway", "penndotRap", "gernattTruck", "homeGuideAsphaltDriveway", "homeGuideAsphaltPrices"],
-  "fence-post-concrete-calculator": ["quikreteFastSet", "quikreteSettingPosts", "quikreteConcrete"],
+  "fence-post-concrete-calculator": ["quikreteFastSet", "quikreteSettingPosts", "quikreteConcrete", "quikreteFenceCalc"],
   "sod-calculator": ["grassOutletPallet", "ctSodPallet", "msuSod", "homeGuideSod"],
   "grass-seed-calculator": ["pennStateSeed", "ncStateLawns", "ugaLawns", "scottsSeed"],
   "acres-per-hour-calculator": ["asabeD497", "isuFieldCapacity"],

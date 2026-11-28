@@ -3652,6 +3652,8 @@ export const calculators: Calculator[] = [
       "Hole width, depth and gravel (QUIKRETE Setting Posts)",
       "80, 60 and 40 lb bag yields (QUIKRETE)",
     ],
+    fromSikander:
+      "We checked this page against Quikrete's own Fast-Setting Concrete calculator. For a 4 inch post in a 12 inch hole, Quikrete says 4, 5 and 6 bags of 50-lb mix at 24, 30 and 36 inches deep. This page works out 3.7, 4.7 and 5.6 bags, which round up to the same 4, 5 and 6.",
     related: [
       "rebar-calculator",
       "concrete-footing-calculator",
@@ -3661,7 +3663,7 @@ export const calculators: Calculator[] = [
       "block-wall-calculator",
     ],
     datePublished: "2026-10-22",
-    lastUpdated: "2026-11-02",
+    lastUpdated: "2026-11-28",
     imageAlt: "Fence post concrete diagram: post set in concrete over a gravel base, with the hole diameter and depths the calculator uses.",
   },
   /* ---------------------------------------------------------------- 29 */
